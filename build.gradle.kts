@@ -4,7 +4,6 @@ plugins {
   kotlin("plugin.jpa") version "2.5.0"
 }
 
-
 dependencies {
 
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
@@ -51,14 +50,13 @@ java {
   toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
-
 configurations {
-    implementation { exclude(group = "tomcat-jdbc") }
-    testImplementation {
-        exclude(group = "org.junit.vintage")
-        exclude(group = "org.mozilla:rhino")
-        exclude(group = "com.vaadin.external.google", module = "android-json")
-    }
+  implementation { exclude(group = "tomcat-jdbc") }
+  testImplementation {
+    exclude(group = "org.junit.vintage")
+    exclude(group = "org.mozilla:rhino")
+    exclude(group = "com.vaadin.external.google", module = "android-json")
+  }
 }
 
 tasks {
