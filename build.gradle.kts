@@ -1,13 +1,9 @@
 plugins {
   id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
-  kotlin("plugin.spring") version "2.4.21"
-  kotlin("plugin.jpa") version "2.4.21"
+  kotlin("plugin.spring") version "2.5.0"
+  kotlin("plugin.jpa") version "2.5.0"
 }
 
-configurations {
-  implementation { exclude(group = "tomcat-jdbc") }
-  testImplementation { exclude(group = "org.junit.vintage") }
-}
 
 dependencies {
 
@@ -26,6 +22,8 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-resttestclient")
   testImplementation("org.springframework.boot:spring-boot-starter-restclient-test")
   testImplementation("org.springframework.boot:spring-boot-starter-test")
+  testImplementation("org.json:json:20231013")
+  testImplementation("org.objenesis:objenesis:3.6")
 
   implementation("io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.34.0")
   implementation("org.springframework.security:spring-security-config")
@@ -51,6 +49,16 @@ allOpen {
 
 java {
   toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+
+configurations {
+    implementation { exclude(group = "tomcat-jdbc") }
+    testImplementation {
+        exclude(group = "org.junit.vintage")
+        exclude(group = "org.mozilla:rhino")
+        exclude(group = "com.vaadin.external.google", module = "android-json")
+    }
 }
 
 tasks {
